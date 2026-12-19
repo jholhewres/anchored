@@ -163,10 +163,12 @@ func TestAssemble(t *testing.T) {
 					{Name: "B", Items: bItems, MinItems: 1},
 				}
 			}(),
-			// budget 8: pass1 B reserves BSMALL (2). remaining 6.
-			// pass2 A item0: 1 sep + 5 = 6 → fits, remaining 0. Everything else drops.
+			// budget 11 is exactly two A items (5 + 1 sep + 5): without the
+			// reservation, A takes all of it and BSMALL drops.
+			// pass1 B reserves BSMALL (2). remaining 9.
+			// pass2 A item0: 1 sep + 5 = 6 → fits, remaining 3. Everything else drops.
 			// Output in tier order: A item0 then BSMALL.
-			budget:      8,
+			budget:      11,
 			wantOut:     strings.Repeat("X", 20) + "\nBSMALL",
 			wantDropped: 10, // 9 remaining A items + 1 remaining B item
 		},
